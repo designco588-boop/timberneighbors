@@ -205,10 +205,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
  <div class="tiles">
   <button class="tile" data-q="I think I have a water or moisture problem on my log home."><h3>Water and moisture</h3><p>Dark streaks, damp logs, or leaks.</p></button>
   <button class="tile" data-q="I have cracks or gaps in my log home’s chinking."><h3>Cracks and chinking</h3><p>Gaps, drafts, or chinking pulling away.</p></button>
-  <button class="tile" data-q="The stain on my log home is fading and peeling."><h3>Stain and finish</h3><p>Gray, patchy, or flaking logs.</p></button>
+  <button class="tile" data-q="The stain on my log home is fading or peeling across multiple walls, and I’m looking at restoring the exterior."><h3>Stain and finish</h3><p>Gray, patchy, or flaking logs.</p></button>
   <button class="tile" data-q="I may have rot or insects in my log home. What should I look for?"><h3>Rot and pests</h3><p>Soft wood, tiny holes, sawdust.</p></button>
   <button class="tile" data-q="I’m thinking about buying a log home. What should I check before I buy?"><h3>Buying a log home</h3><p>What to inspect and ask.</p></button>
-  <button class="tile" data-q="I want to build a log home. Where do I start?"><h3>Building or remodeling</h3><p>Planning, land, kits, and costs.</p></button>
+  <button class="tile" data-q="I have rotting logs or structural issues on my log home’s porch, deck, or railings."><h3>Porch, deck, or log railing rot</h3><p>Sagging posts, rotted deck logs, and stair replacement.</p></button>
  </div>
 </div></section>
 
@@ -265,20 +265,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
  </div>
 </div></section>
 
-<section class="pro" id="pros"><div class="wrap">
- <div>
-  <h2 class="title">Do you work on log homes?</h2>
-  <p class="intro">Join our team of log home builders and specialists in the Carolinas, from restoration and chinking to sealing and staining. Homeowners arrive with their story and photos already shared.</p>
-  <p style="margin-top:22px"><a class="btn dark" href="contractors.html">See what partners get</a></p>
- </div>
- <form id="proForm">
-  <input name="business" placeholder="Business name" required>
-  <input name="email" type="email" placeholder="Email" required>
-  <input name="area" placeholder="Counties or ZIP codes you serve" required>
-  <button class="btn dark" type="submit">Join the specialist list</button>
-  <div class="pmsg" id="pmsg" role="status"></div>
- </form>
-</div></section>
 <section id="faq"><div class="wrap">
  <h2 class="title" style="margin-bottom:26px">Common questions</h2>
  <div class="faqwrap">
@@ -296,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
  <div class="askrow"><span>Still have a question?</span><button class="btn dark askfocus">Ask the AI</button></div>
 </div></section>
 </main>
-<footer><div class="wrap"><div><strong style="color:#fff">TimberNeighbors</strong> · Log home help, one problem at a time.</div><div>© 2026 TimberNeighbors. Specialists are independent professionals.</div></div></footer>
+<footer><div class="wrap"><div><strong style="color:#fff">TimberNeighbors</strong> · Log home help, one problem at a time.</div><div>© 2026 TimberNeighbors. Specialists are independent professionals. <a href="contractors.html" style="color:#b9c9be;margin-left:14px;text-decoration:underline;text-underline-offset:3px">For specialists</a></div></div></footer>
 
 <script>
 const CHAT_URL = "/api/chat", LEAD_URL = "/api/lead";
@@ -415,19 +401,6 @@ function leadCard(){
 }
 
 document.querySelectorAll('.tile').forEach(t => t.onclick = () => { document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(() => send(t.dataset.q), 350); });
-
-document.getElementById('proForm').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.currentTarget, fd = new FormData(f), m = document.getElementById('pmsg');
-  let ok = false;
-  try{
-    const r = await fetch(LEAD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({form_type:'specialist', business:fd.get('business'), email:fd.get('email'), area:fd.get('area')})});
-    ok = r.ok;
-  }catch(x){}
-  m.style.display = 'block'; m.style.color = ok ? '#1c4a2a' : '#7a2a1c';
-  m.textContent = ok ? 'Thanks! We’ll be in touch.' : 'That didn’t go through. Please try again.';
-  if (ok) f.reset();
-};
 
 document.querySelectorAll('.pathbtn').forEach(b => b.onclick = () => { document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(() => send(b.dataset.q), 350); });
 document.querySelectorAll('.askfocus').forEach(b => b.onclick = () => { document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(() => input.focus(), 350); });
